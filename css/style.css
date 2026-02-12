@@ -1,0 +1,419 @@
+/* BookSmart - Style Guide */
+/* Primary Color: #3FA7D6 (Light Blue) */
+/* Secondary: White, Gray */
+/* Font: Roboto, sans-serif */
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+
+/* ===== CSS Variables ===== */
+:root {
+    --primary-blue: #3FA7D6;
+    --white: #FFFFFF;
+    --gray-text: #333333;
+    --gray-light: #F5F5F5;
+    --gray-medium: #CCCCCC;
+    --gray-dark: #666666;
+    --success: #4CAF50;
+    --occupied: #FF9800;
+    --confirmed: #2196F3;
+    --spacing-unit: 1rem;
+    --border-radius: 8px;
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== Reset & Base Styles ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 400;
+    color: var(--gray-text);
+    background-color: var(--white);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== Typography ===== */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    color: var(--gray-text);
+    margin-bottom: calc(var(--spacing-unit) * 1.5);
+}
+
+h1 {
+    font-size: 2.5rem;
+    line-height: 1.2;
+}
+
+h2 {
+    font-size: 2rem;
+    line-height: 1.3;
+}
+
+h3 {
+    font-size: 1.5rem;
+    line-height: 1.4;
+}
+
+p {
+    margin-bottom: var(--spacing-unit);
+    color: var(--gray-text);
+}
+
+/* ===== Layout ===== */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 calc(var(--spacing-unit) * 2);
+}
+
+.main-content {
+    flex: 1;
+    padding: calc(var(--spacing-unit) * 3) 0;
+}
+
+/* ===== Header & Navigation ===== */
+header {
+    background-color: var(--white);
+    box-shadow: var(--shadow);
+    padding: calc(var(--spacing-unit) * 1.5) 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-blue);
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: calc(var(--spacing-unit) * 2);
+    list-style: none;
+    align-items: center;
+}
+
+.nav-links a {
+    color: var(--gray-text);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--primary-blue);
+}
+
+/* ===== Buttons ===== */
+.btn {
+    display: inline-block;
+    padding: calc(var(--spacing-unit) * 0.75) calc(var(--spacing-unit) * 2);
+    border: none;
+    border-radius: var(--border-radius);
+    font-family: 'Roboto', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    text-align: center;
+}
+
+.btn-primary {
+    background-color: var(--primary-blue);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background-color: #2E8FC4;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(63, 167, 214, 0.3);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-secondary {
+    background-color: var(--gray-light);
+    color: var(--gray-text);
+}
+
+.btn-secondary:hover {
+    background-color: var(--gray-medium);
+}
+
+.btn-large {
+    padding: calc(var(--spacing-unit) * 1) calc(var(--spacing-unit) * 3);
+    font-size: 1.1rem;
+}
+
+/* ===== Forms ===== */
+.form-container {
+    max-width: 400px;
+    margin: 0 auto;
+    background-color: var(--white);
+    padding: calc(var(--spacing-unit) * 3);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.form-group {
+    margin-bottom: calc(var(--spacing-unit) * 1.5);
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: calc(var(--spacing-unit) * 0.5);
+    font-weight: 500;
+    color: var(--gray-text);
+}
+
+.form-group input {
+    width: 100%;
+    padding: calc(var(--spacing-unit) * 0.75);
+    border: 2px solid var(--gray-medium);
+    border-radius: var(--border-radius);
+    font-family: 'Roboto', sans-serif;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+}
+
+/* ===== Calendar & Booking Slots ===== */
+.calendar-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: calc(var(--spacing-unit) * 2);
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: calc(var(--spacing-unit) * 3);
+}
+
+.calendar-title {
+    font-size: 2rem;
+    color: var(--gray-text);
+}
+
+.booking-cta {
+    margin-bottom: calc(var(--spacing-unit) * 3);
+    text-align: center;
+}
+
+.week-view {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: calc(var(--spacing-unit) * 1);
+    margin-bottom: calc(var(--spacing-unit) * 2);
+}
+
+.day-header {
+    text-align: center;
+    font-weight: 700;
+    padding: calc(var(--spacing-unit) * 0.75);
+    color: var(--gray-text);
+    background-color: var(--gray-light);
+    border-radius: var(--border-radius);
+}
+
+.time-slots {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: calc(var(--spacing-unit) * 1);
+}
+
+.slot {
+    padding: calc(var(--spacing-unit) * 1.5);
+    border: 2px solid var(--gray-medium);
+    border-radius: var(--border-radius);
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background-color: var(--white);
+    min-height: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.slot-time {
+    font-weight: 500;
+    margin-bottom: calc(var(--spacing-unit) * 0.5);
+}
+
+.slot-status {
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* Slot States */
+.slot-free {
+    border-color: var(--primary-blue);
+    background-color: rgba(63, 167, 214, 0.1);
+    color: var(--primary-blue);
+}
+
+.slot-free:hover {
+    background-color: rgba(63, 167, 214, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(63, 167, 214, 0.2);
+}
+
+.slot-occupied {
+    border-color: var(--occupied);
+    background-color: rgba(255, 152, 0, 0.1);
+    color: var(--occupied);
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.slot-confirmed {
+    border-color: var(--confirmed);
+    background-color: rgba(33, 150, 243, 0.1);
+    color: var(--confirmed);
+    cursor: not-allowed;
+}
+
+/* ===== Footer ===== */
+footer {
+    background-color: var(--gray-light);
+    padding: calc(var(--spacing-unit) * 2) 0;
+    margin-top: auto;
+    text-align: center;
+    color: var(--gray-dark);
+}
+
+/* ===== Login Page ===== */
+.login-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 200px);
+    position: relative;
+    background-color: var(--gray-light);
+    background-image: url('../images/hospital-corredor.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.login-page::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 1;
+}
+
+.login-page .container {
+    position: relative;
+    z-index: 2;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 450px;
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: calc(var(--spacing-unit) * 3);
+}
+
+.login-header h1 {
+    color: var(--primary-blue);
+    margin-bottom: calc(var(--spacing-unit) * 0.5);
+}
+
+.login-header p {
+    color: var(--gray-dark);
+}
+
+.login-page .login-header h1 {
+    color: var(--white);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.login-page .login-header p {
+    color: var(--white);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.login-page .form-container {
+    background-color: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.login-page .form-container h2 {
+    color: var(--gray-text);
+}
+
+/* ===== Utility Classes ===== */
+.text-center {
+    text-align: center;
+}
+
+.mt-1 { margin-top: var(--spacing-unit); }
+.mt-2 { margin-top: calc(var(--spacing-unit) * 2); }
+.mt-3 { margin-top: calc(var(--spacing-unit) * 3); }
+
+.mb-1 { margin-bottom: var(--spacing-unit); }
+.mb-2 { margin-bottom: calc(var(--spacing-unit) * 2); }
+.mb-3 { margin-bottom: calc(var(--spacing-unit) * 3); }
+
+/* ===== Responsive Design ===== */
+@media (max-width: 768px) {
+    .week-view,
+    .time-slots {
+        grid-template-columns: 1fr;
+    }
+    
+    .day-header {
+        display: none;
+    }
+    
+    .slot {
+        margin-bottom: calc(var(--spacing-unit) * 0.5);
+    }
+    
+    .calendar-header {
+        flex-direction: column;
+        gap: calc(var(--spacing-unit) * 1);
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+}
